@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Legal Document Demystifier</title>
+  <script>
+  const userLanguage = "{{ language }}";
+  const translations = {
+  "English": {
+    "glance": "At-a-Glance",
+    "agents": "Agents",
+    "summarizer": "Case Summarizer",
+    "jargons": "Legal Term Simplifier",
+    "timeline": "Case Progress Timeline",
+    "graph": "Case Relationship Map",
+    "thinker": "Interactive Legal Assistant",
+    "related": "Related / Landmark Cases",
+    "readiness": "Pre-Hearing Readiness"
+  },
+  "Hindi": {
+    "glance": "एक नज़र में",
+    "agents": "एजेंट्स",
+    "summarizer": "मामले का सारांश",
+    "jargons": "कानूनी शब्दों का सरल रूप",
+    "timeline": "मामले की प्रगति समयरेखा",
+    "graph": "मामले का संबंध मानचित्र",
+    "thinker": "इंटरैक्टिव कानूनी सहायक",
+    "related": "संबंधित / प्रसिद्ध मामले",
+    "readiness": "पूर्व-सुनवाई तैयारी"
+  },
+  "Bengali": {
+    "glance": "এক নজরে",
+    "agents": "এজেন্টস",
+    "summarizer": "মামলার সারসংক্ষেপ",
+    "jargons": "আইনি শব্দের সরল ব্যাখ্যা",
+    "timeline": "মামলার অগ্রগতির সময়রেখা",
+    "graph": "মামলার সম্পর্ক মানচিত্র",
+    "thinker": "ইন্টারঅ্যাকটিভ আইনি সহায়ক",
+    "related": "সম্পর্কিত / ল্যান্ডমার্ক মামলা",
+    "readiness": "পূর্ব-শুনানির প্রস্তুতি"
+  },
+  "Marathi": {
+    "glance": "एक नजर",
+    "agents": "एजंट्स",
+    "summarizer": "प्रकरणाचा सारांश",
+    "jargons": "कायदेशीर शब्दांचे सोपे रूप",
+    "timeline": "प्रकरणाच्या प्रगतीची वेळरेषा",
+    "graph": "प्रकरण संबंध नकाशा",
+    "thinker": "संवादी कायदेशीर सहाय्यक",
+    "related": "संबंधित / लँडमार्क प्रकरणे",
+    "readiness": "पूर्व-शुनावणी तयारी"
+  },
+  "Kannada": {
+    "glance": "ಒಂದು ನೋಟದಲ್ಲಿ",
+    "agents": "ಏಜೆಂಟ್ಗಳು",
+    "summarizer": "ಕೇಸ್ ಸಾರಾಂಶ",
+    "jargons": "ಕಾನೂನು ಪದಗಳ ಸರಳ ರೂಪ",
+    "timeline": "ಪ್ರಕರಣದ ಪ್ರಗತಿ ಸಮಯಪಟ್ಟಿ",
+    "graph": "ಪ್ರಕರಣ ಸಂಬಂಧ ನಕ್ಷೆ",
+    "thinker": "ಅಂತರಕ್ರಿಯಾತ್ಮಕ ಕಾನೂನು ಸಹಾಯಕ",
+    "related": "ಸಂಬಂಧಿತ / ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ ಪ್ರಕರಣಗಳು",
+    "readiness": "ಪೂರ್ವ-ಶುಣಾವಣಾ ಸಿದ್ಧತೆ"
+  },
+  "Telugu": {
+    "glance": "ఒక చూపులో",
+    "agents": "ఏజెంట్లు",
+    "summarizer": "కేసు సారాంశం",
+    "jargons": "న్యాయ పదాల సులభ వివరణ",
+    "timeline": "కేసు పురోగతి టైమ్‌లైన్",
+    "graph": "కేసు సంబంధ మ్యాప్",
+    "thinker": "ఇంటరాక్టివ్ న్యాయ సహాయకుడు",
+    "related": "సంబంధిత / ల్యాండ్‌మార్క్ కేసులు",
+    "readiness": "పూర్వ-శునాకాల సిద్ధత"
+  },
+  "Tamil": {
+    "glance": "ஒரு பார்வையில்",
+    "agents": "முகவர்கள்",
+    "summarizer": "வழக்கின் சுருக்கம்",
+    "jargons": "சட்டச் சொற்களின் எளிய விளக்கம்",
+    "timeline": "வழக்கின் முன்னேற்ற காலவரிசை",
+    "graph": "வழக்கு உறவு வரைபடம்",
+    "thinker": "இணையாடும் சட்ட உதவியாளர்",
+    "related": "சம்பந்தப்பட்ட / நிலைமையிலான வழக்குகள்",
+    "readiness": "முன்-கேள்வி தயாராக 있음"
+  }
+};
+
+
+  document.addEventListener("DOMContentLoaded", () => {
+    // Get the correct translation object, defaulting to English
+    const t = translations[userLanguage] || translations["English"];
+
+    // === 1. Translate Sidebar Header ===
+    document.querySelector(".sidebar h2").innerText = t.agents;
+
+    // === 2. Translate Sidebar List Items (The clean way) ===
+    // Select ALL list items that have a 'data-panel' attribute
+    const panelItems = document.querySelectorAll(".sidebar li[data-panel]");
+
+    // Loop through each item
+    panelItems.forEach(item => {
+      // Get the value of the 'data-panel' attribute (e.g., "summary", "jargons")
+      const panelKey = item.dataset.panel; 
+      
+      // If that key exists in our translation object (e.g., t['summary'])
+      if (t[panelKey]) {
+        // Set the item's display text to the translated value
+        item.innerText = t[panelKey];
+      }
+    });
+
+    // === 3. Translate Panel Headings ===
+    // This part was correct, but I've matched the keys for clarity
+    document.querySelector("#summary h2").innerText = t.summarizer;
+    document.querySelector("#jargons h2").innerText = t.jargons;
+    document.querySelector("#timeline h2").innerText = t.timeline;
+    document.querySelector("#graph h2").innerText = t.graph;
+    document.querySelector("#thinker h2").innerText = t.thinker;
+    document.querySelector("#related h2").innerText = t.related;
+    document.querySelector("#readiness h2").innerText = t.readiness;
+  });
+
+</script>
+
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <!-- Markdown & Sanitizer -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+</head>
+
+<body>
+  <!-- 🧭 Sidebar -->
+  <div class="sidebar">
+    <h2>Agents</h2>
+    <ul>
+      <li data-panel="summary" class="active"> Summarizer</li>
+      <li data-panel="glance"> At-a-Glance</li>
+      <li data-panel="jargons"> Jargons and Terms</li>
+      <li data-panel="timeline"> Timeline</li>
+      <li data-panel="graph"> Graph</li>
+      <li data-panel="readiness">Pre-Hearing Readiness</li>
+      <li data-panel="related"> Related Cases</li>
+      <li data-panel="thinker"> Thinker</li>
+    <li class="change-lang" onclick="window.location.href='/'">
+      Change Language
+    </li>
+  </ul>
+</div>
+
+<style>
+/* Sidebar container layout fix */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.04);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 30px 20px;
+  backdrop-filter: blur(20px);
+}
+
+/* Agent list */
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Agent item */
+.sidebar li {
+  padding: 12px 16px;
+  margin: 6px 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 15px;
+  color: #a8b2d1;
+  background: transparent;
+}
+
+/* Hover + active states */
+.sidebar li:hover {
+  background: rgba(155, 233, 255, 0.12);
+  color: #fff;
+}
+
+.sidebar li.active {
+  background: linear-gradient(90deg, #40c9ff, #e81cff);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 0 8px #40c9ff99;
+}
+
+/* 🌐 Change language style (bottom list item) */
+.sidebar li.change-lang {
+  margin-top: 100px;
+  background: linear-gradient(90deg, #40c9ff, #e81cff);
+  color: white;
+  text-align: center;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.sidebar li.change-lang:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #40c9ff88;
+}
+</style>
+  
+
+  <!-- 🧱 Main Content Area -->
+  <div class="content">
+
+    <!-- 🧠 SUMMARIZER PANEL -->
+    <div id="summary" class="panel active">
+      <h2>Summarizer</h2>
+      <div id="summary-content"
+           class="markdown-box"
+           data-md='{{ summary|tojson|safe }}'></div>
+      <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          const summaryEl = document.getElementById("summary-content");
+          const md = {{ summary|tojson }};
+          summaryEl.innerHTML = marked.parse(md || "Upload a file to begin analysis.");
+        });
+      </script>
+    </div>
+    
+    <!-- 📘 JARGONS PANEL -->
+    <div id="jargons" class="panel">
+  <h2>Legal Terms and Jargons</h2>
+  <div id="jargon-output" class="markdown-box">⚙️ Extracting...</div>
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const jargonBox = document.getElementById("jargon-output");
+      try {
+        const res = await fetch("/api/jargons", { method: "POST" });
+        const data = await res.json();
+        jargonBox.innerHTML = DOMPurify.sanitize(marked.parse(data.output || "⚠️ No terms found."));
+      } catch {
+        jargonBox.innerHTML = "⚠️ Failed to load jargons.";
+      }
+    });
+    </script>
+
+    <!-- 🕒 TIMELINE PANEL -->
+    <div id="timeline" class="panel">
+      <h2>Case Timeline</h2>
+      <div id="timelineContainer" style="margin-top:20px;"></div>
+
+      <!-- Vis.js Timeline -->
+      <link href="https://cdn.jsdelivr.net/npm/vis-timeline@7.7.0/styles/vis-timeline-graph2d.min.css" rel="stylesheet" />
+      <script src="https://cdn.jsdelivr.net/npm/vis-timeline@7.7.0/standalone/umd/vis-timeline-graph2d.min.js"></script>
+    </div>
+    
+    <script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const container = document.getElementById("timelineContainer");
+  if (!container) return;
+
+  container.innerHTML = "<p style='color:#aaa;'>📄 Extracting timeline...</p>";
+
+  try {
+    const res = await fetch("/api/timeline", { method: "POST" });
+    const data = await res.json();
+    let timelineData = [];
+
+    try {
+      timelineData = JSON.parse(data.output);
+    } catch {
+      console.warn("Timeline parse error:", data.output);
+      container.innerHTML = "<p>⚠️ Invalid timeline data.</p>";
+      return;
+    }
+
+    if (!Array.isArray(timelineData) || timelineData.length === 0) {
+      container.innerHTML = "<p>⚠️ No timeline events found.</p>";
+      return;
+    }
+
+   // ✅ FIXED TIMELINE CODE
+const items = new vis.DataSet(
+  timelineData.map((e, i) => {
+    const isStage = e.date && e.date.toLowerCase().includes("stage");
+    
+    // Create a sequential placeholder date if it's a stage (e.g., Jan 1 2000 → Jan 2 2000 → …)
+    const startDate = isStage
+      ? new Date(2000, 0, parseInt(e.date.replace(/\D/g, ""), 10) || i + 1)
+      : new Date(e.date); // fallback to actual date if valid
+
+    return {
+      id: i + 1,
+      content: `<b>${e.title}</b><br>${e.description}`,
+      start: startDate
+      };
+    })
+  );
+
+    const options = {
+      orientation: "top",
+      zoomable: true,
+      moveable: true,
+      width: "100%",
+      height: "500px",
+      margin: { item: 15 },
+      selectable: false,
+      tooltip: { followMouse: true },
+    };
+
+    new vis.Timeline(container, items, options);
+  } catch (err) {
+    console.error(err);
+    container.innerHTML = "<p>⚠️ Failed to generate timeline.</p>";
+  }
+});
+</script>
+
+    <div id="graph" class="panel">
+    <h2>Case Relationship Graph</h2>
+    <div id="graphContainer" style="width:100%; height:600px; margin-top:20px;"></div>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+  </div>
+
+
+    <!-- 🔗 RELATED CASES PANEL -->
+  <div id="related" class="panel">
+    <h2>Related Cases</h2>
+    <div id="related-content" class="markdown-box">⚙️ Searching for similar cases...</div>
+  </div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    const relatedBox = document.getElementById("related-content");
+    if (!relatedBox) return;
+
+    try {
+      const res = await fetch("/api/related_cases", { method: "POST" });
+      const data = await res.json();
+      relatedBox.innerHTML = DOMPurify.sanitize(marked.parse(data.output || "⚠️ No related cases found."));
+    } catch {
+      relatedBox.innerHTML = "⚠️ Failed to load related cases.";
+    }
+  });
+  </script>
+
+  <!-- 🧾 PRE-HEARING READINESS PANEL -->
+<div id="readiness" class="panel">
+  <h2> Pre-Hearing Readiness</h2>
+  <div id="readiness-content" class="markdown-box">⚙️ Preparing readiness brief...</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const readinessBox = document.getElementById("readiness-content");
+  if (!readinessBox) return;
+
+  try {
+    const res = await fetch("/api/readiness", { method: "POST" });
+    const data = await res.json();
+    readinessBox.innerHTML = DOMPurify.sanitize(marked.parse(data.output || "⚠️ No readiness insights available."));
+  } catch {
+    readinessBox.innerHTML = "⚠️ Failed to load readiness report.";
+  }
+});
+</script>
+
+<!-- ⚡ AT-A-GLANCE SUMMARY PANEL -->
+<div id="glance" class="panel">
+  <h2> At-a-Glance Summary</h2>
+  <div id="glance-content" class="markdown-box">⚙️ Generating overview...</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const glanceBox = document.getElementById("glance-content");
+  if (!glanceBox) return;
+
+  try {
+    const res = await fetch("/api/glance", { method: "POST" });
+    const data = await res.json();
+    glanceBox.innerHTML = DOMPurify.sanitize(marked.parse(data.output || "⚠️ No summary available."));
+  } catch {
+    glanceBox.innerHTML = "⚠️ Failed to load at-a-glance summary.";
+  }
+});
+</script>
+
+
+<!-- 💭 THINKER CHAT PANEL -->
+    <div id="thinker" class="panel">
+      <h2>Thinker (Chat Agent)</h2>
+      <div id="chat-box" class="chat-box">
+  <div id="chat-placeholder">How can I help you today?</div>
+      </div>
+     <style>
+    #chat-placeholder {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #9ca3af;
+      font-size: 18px;
+      font-style: italic;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+    .chat-box {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 20px;
+    height: 400px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.25);
+  }
+  </style>
+
+      <div class="chat-input">
+        <textarea id="user-input" placeholder="Ask anything about your case or position..."></textarea>
+        <button id="sendBtn">Send</button>
+      </div>
+    </div>
+
+  </div> <!-- ✅ CLOSES .content -->
+
+  <!-- JS Logic -->
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
