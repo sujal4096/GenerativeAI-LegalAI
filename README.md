@@ -157,8 +157,8 @@ AURA_INSTANCEID=<optional for ops/observability>
 Requirements: Python 3.11+
 
 ```bash
-git clone https://github.com/iwantacrepe/Google-GenAI-Exchange-Hackathon.git
-cd Google-GenAI-Exchange-Hackathon
+git clone https://github.com/sujal4096/GenerativeAI-LegalAI.git
+cd GenerativeAI-LegalAI
 
 python -m venv .venv
 # Windows:
